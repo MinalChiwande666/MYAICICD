@@ -1,0 +1,25 @@
+version: '3.8'
+services:
+  backend:
+    build: ./backend
+    container_name: aicicd_backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - /var/run/docker.sock:/var/run/docker.sock # Docker socket mount
+    environment:
+      - MONGO_URI=mongodb://mongodb:27017/aicicd
+    depends_on:
+      - mongodb
+
+  mongodb:
+    image: mongo:latest
+    container_name: aicicd_mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:
